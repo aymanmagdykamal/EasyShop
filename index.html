@@ -97,15 +97,6 @@
           </svg>
           <span>Track Order</span>
         </button>
-        <!-- Auth Controls (Logged Out / Logged In) -->
-        <button id="navLoginBtn" type="button" class="hidden sm:inline-flex text-sm font-medium text-white/90 hover:text-brand px-3 py-1.5 rounded-lg border border-white/20 hover:border-brand transition items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-          <span>Sign In</span>
-        </button>
-
         <div class="flex items-center gap-2 shrink-0 flex-nowrap">
           <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 bg-white text-ink hover:bg-brand-soft border border-white/20 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm transition shrink-0 order-1">
           <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -115,6 +106,15 @@
           </svg>
           <span>Cart</span>
           <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-semibold">0</span>
+        </button>
+
+        <!-- Auth Controls (Logged Out / Logged In) — always right of Cart -->
+        <button id="navLoginBtn" type="button" aria-label="Sign In" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/90 hover:text-brand px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/20 hover:border-brand transition shrink-0 order-2">
+          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="hidden min-[380px]:inline">Sign In</span>
         </button>
 
         <div id="navUserMenu" class="hidden relative items-center shrink-0 order-2">
@@ -2314,14 +2314,15 @@
       const userMenu = document.getElementById('navUserMenu');
       const mobileAuthBtn = document.getElementById('mobileNavAuthBtn');
       if (!state.currentUser) {
-        loginBtn.classList.add('hidden', 'sm:inline-flex');
+        loginBtn.classList.remove('hidden');
+        loginBtn.classList.add('inline-flex');
         userMenu.classList.remove('inline-flex');
         userMenu.classList.add('hidden');
         if (mobileAuthBtn) mobileAuthBtn.textContent = 'Sign In / Register';
         return;
       }
       if (mobileAuthBtn) mobileAuthBtn.textContent = `Account (${state.currentUser.name.trim().split(/\s+/)[0]}) — Log Out`;
-      loginBtn.classList.remove('sm:inline-flex');
+      loginBtn.classList.remove('inline-flex');
       loginBtn.classList.add('hidden');
       userMenu.classList.remove('hidden');
       userMenu.classList.add('inline-flex');
@@ -2644,16 +2645,6 @@
         setView('auth');
       }
     });
-
-    // Fix navLoginBtn visibility class so it stays hidden on mobile (<sm) when logged out
-    function syncLoginBtnResponsive() {
-      const btn = document.getElementById('navLoginBtn');
-      if (!btn) return;
-      if (!state.currentUser) {
-        btn.classList.remove('hidden');
-        btn.classList.add('hidden', 'sm:inline-flex');
-      }
-    }
 
     // Initialize
     updatePaymentUI();
