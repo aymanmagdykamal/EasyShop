@@ -106,9 +106,20 @@
           <span>Sign In</span>
         </button>
 
-        <div id="navUserMenu" class="hidden relative">
-          <button id="navUserBtn" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition">
-            <span id="navUserAvatar" class="w-6 h-6 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0">U</span>
+        <div class="flex items-center gap-2 shrink-0 flex-nowrap">
+          <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 bg-white text-ink hover:bg-brand-soft border border-white/20 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm transition shrink-0 order-1">
+          <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-semibold">0</span>
+        </button>
+
+        <div id="navUserMenu" class="hidden relative items-center shrink-0 order-2">
+          <button id="navUserBtn" type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white p-1 sm:pl-1.5 sm:pr-3 sm:py-1 rounded-full text-xs sm:text-sm font-medium transition">
+            <span id="navUserAvatar" class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">U</span>
             <span id="navUserFirstName" class="hidden sm:inline max-w-[90px] truncate">User</span>
           </button>
           <div id="navUserDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white border border-border rounded-xl shadow-xl py-2 z-50 fade-in">
@@ -130,16 +141,7 @@
             </button>
           </div>
         </div>
-
-        <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 bg-white text-ink hover:bg-brand-soft border border-white/20 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm transition">
-          <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span>Cart</span>
-          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-semibold">0</span>
-        </button>
+        </div>
 
         <!-- Mobile Menu Toggle -->
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/20 text-white hover:bg-white/10 transition">
@@ -221,21 +223,30 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 bg-neutral-50 border border-border rounded-xl p-3">
-          <div class="flex items-center gap-1.5 text-xs font-semibold text-ink mr-1">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-ink w-full sm:w-auto sm:mr-1">
             <svg class="w-3.5 h-3.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
             </svg>
             Filters
           </div>
 
-          <label for="priceFilter" class="sr-only">Filter by price range</label>
-          <select id="priceFilter" class="flex-1 min-w-[140px] sm:flex-none px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
-            <option value="all">All Prices</option>
-            <option value="under-250">Under EGP 250</option>
-            <option value="250-500">EGP 250 – 500</option>
-            <option value="500-1000">EGP 500 – 1,000</option>
-            <option value="over-1000">Over EGP 1,000</option>
-          </select>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
+            <label for="priceFilter" class="sr-only">Filter by price range</label>
+            <select id="priceFilter" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
+              <option value="all">All Prices</option>
+              <option value="under-250">Under EGP 250</option>
+              <option value="250-500">EGP 250 – 500</option>
+              <option value="500-1000">EGP 500 – 1,000</option>
+              <option value="over-1000">Over EGP 1,000</option>
+            </select>
+
+            <label for="stockFilter" class="sr-only">Filter by stock availability</label>
+            <select id="stockFilter" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
+              <option value="all">All Availability</option>
+              <option value="in-stock">In Stock</option>
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+          </div>
 
 
 
@@ -799,7 +810,10 @@
         <div>
           <p id="modalProductCategory" class="text-xs font-semibold uppercase tracking-wider text-brand"></p>
           <h2 id="modalProductName" class="text-2xl font-semibold tracking-tight text-ink mt-1"></h2>
-          <p id="modalProductPrice" class="text-xl font-semibold text-ink mt-2"></p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-2">
+            <p id="modalProductPrice" class="text-xl font-semibold text-ink"></p>
+            <span id="modalStockBadge" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border"></span>
+          </div>
           <p id="modalProductDescription" class="text-xs sm:text-sm text-muted leading-snug sm:leading-relaxed mt-2 sm:mt-3"></p>
           <ul id="modalProductSpecs" class="mt-2.5 sm:mt-4 space-y-1 sm:space-y-1.5 text-xs text-muted"></ul>
         </div>
@@ -912,6 +926,7 @@
       // Notebooks (5 items)
       {
         id: 'notebook',
+        stock: 14,
         category: 'Notebooks',
         name: 'Notebook',
         price: 180.00,
@@ -924,6 +939,7 @@
       },
       {
         id: 'notebook-dotted',
+        stock: 6,
         category: 'Notebooks',
         name: 'Dotted Bullet Notebook',
         price: 210.00,
@@ -936,6 +952,7 @@
       },
       {
         id: 'notebook-pocket',
+        stock: 0,
         category: 'Notebooks',
         name: 'Pocket Field Notebook',
         price: 140.00,
@@ -948,6 +965,7 @@
       },
       {
         id: 'notebook-sketch',
+        stock: 3,
         category: 'Notebooks',
         name: 'Artist Sketch Notebook',
         price: 260.00,
@@ -960,6 +978,7 @@
       },
       {
         id: 'notebook-executive',
+        stock: 11,
         category: 'Notebooks',
         name: 'Executive Desk Notebook',
         price: 340.00,
@@ -974,6 +993,7 @@
       // Water Bottles (5 items)
       {
         id: 'water-bottle',
+        stock: 18,
         category: 'Water Bottles',
         name: 'Water Bottle',
         price: 320.00,
@@ -986,6 +1006,7 @@
       },
       {
         id: 'water-bottle-sport',
+        stock: 0,
         category: 'Water Bottles',
         name: 'Sport Vacuum Bottle',
         price: 380.00,
@@ -998,6 +1019,7 @@
       },
       {
         id: 'water-bottle-mini',
+        stock: 9,
         category: 'Water Bottles',
         name: 'Compact Thermal Bottle',
         price: 260.00,
@@ -1010,6 +1032,7 @@
       },
       {
         id: 'water-bottle-adventure',
+        stock: 2,
         category: 'Water Bottles',
         name: 'Adventure Steel Flask',
         price: 480.00,
@@ -1022,6 +1045,7 @@
       },
       {
         id: 'water-bottle-orange',
+        stock: 12,
         category: 'Water Bottles',
         name: 'Studio Flip-Cap Bottle',
         price: 340.00,
@@ -1036,6 +1060,7 @@
       // Phone Cases (5 items)
       {
         id: 'phone-case',
+        stock: 22,
         category: 'Phone Cases',
         name: 'Phone Case',
         price: 250.00,
@@ -1048,6 +1073,7 @@
       },
       {
         id: 'phone-case-clear',
+        stock: 0,
         category: 'Phone Cases',
         name: 'Clear Shield Phone Case',
         price: 220.00,
@@ -1060,6 +1086,7 @@
       },
       {
         id: 'phone-case-armor',
+        stock: 5,
         category: 'Phone Cases',
         name: 'Rugged Armor Phone Case',
         price: 360.00,
@@ -1072,6 +1099,7 @@
       },
       {
         id: 'phone-case-olive',
+        stock: 0,
         category: 'Phone Cases',
         name: 'Slim Grip Phone Case',
         price: 290.00,
@@ -1084,6 +1112,7 @@
       },
       {
         id: 'phone-case-navy',
+        stock: 8,
         category: 'Phone Cases',
         name: 'Classic Matte Phone Case',
         price: 390.00,
@@ -1098,6 +1127,7 @@
       // Backpacks (5 items)
       {
         id: 'backpack',
+        stock: 7,
         category: 'Backpacks',
         name: 'Backpack',
         price: 950.00,
@@ -1110,6 +1140,7 @@
       },
       {
         id: 'backpack-daypack',
+        stock: 15,
         category: 'Backpacks',
         name: 'Compact City Daypack',
         price: 750.00,
@@ -1122,6 +1153,7 @@
       },
       {
         id: 'backpack-travel',
+        stock: 0,
         category: 'Backpacks',
         name: 'Weekender Travel Backpack',
         price: 1450.00,
@@ -1134,6 +1166,7 @@
       },
       {
         id: 'backpack-olive',
+        stock: 4,
         category: 'Backpacks',
         name: 'Urban Rolltop Backpack',
         price: 1180.00,
@@ -1146,6 +1179,7 @@
       },
       {
         id: 'backpack-tech',
+        stock: 10,
         category: 'Backpacks',
         name: 'Pro Tech Laptop Backpack',
         price: 1290.00,
@@ -1196,6 +1230,7 @@
       searchQuery: '',
       activeCategory: 'All',
       priceRange: 'all',
+      stockFilter: 'all',
       sortBy: 'featured',
       paymentMethod: 'cod',
       currentPage: 1,
@@ -1428,7 +1463,8 @@
         const matchesCat = state.activeCategory === 'All' || p.category === state.activeCategory;
         const matchesQuery = p.name.toLowerCase().includes(query) || p.variant.toLowerCase().includes(query);
         const matchesPrice = matchesPriceRange(p.price, state.priceRange);
-        return matchesCat && matchesQuery && matchesPrice;
+        const matchesStock = state.stockFilter === 'all' || (state.stockFilter === 'in-stock' ? p.stock > 0 : p.stock === 0);
+        return matchesCat && matchesQuery && matchesPrice && matchesStock;
       });
 
       const list = [...filtered];
@@ -1440,7 +1476,7 @@
     }
 
     function updateClearFiltersVisibility() {
-      const hasActive = state.activeCategory !== 'All' || state.priceRange !== 'all' || state.searchQuery.trim() !== '';
+      const hasActive = state.activeCategory !== 'All' || state.priceRange !== 'all' || state.stockFilter !== 'all' || state.searchQuery.trim() !== '';
       const btn = document.getElementById('clearFiltersBtn');
       if (btn) btn.classList.toggle('hidden', !hasActive);
     }
@@ -1448,6 +1484,13 @@
     function renderProducts() {
       renderCategoryFilters();
       updateClearFiltersVisibility();
+      const stockSel = document.getElementById('stockFilter');
+      if (stockSel && stockSel.options.length === 3) {
+        const inCnt = PRODUCTS.filter((p) => p.stock > 0).length;
+        const outCnt = PRODUCTS.filter((p) => p.stock === 0).length;
+        stockSel.options[1].textContent = `In Stock (${inCnt})`;
+        stockSel.options[2].textContent = `Out of Stock (${outCnt})`;
+      }
       const filtered = getFilteredProducts();
       const totalItems = filtered.length;
       const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
@@ -1500,6 +1543,7 @@
             <span class="absolute top-2.5 left-2.5 text-[10px] font-semibold bg-white/90 text-ink px-2 py-0.5 rounded-full border border-border shadow-sm">
               ${escapeHtml(product.variant)}
             </span>
+            ${product.stock === 0 ? `<span class="absolute bottom-2.5 left-2.5 text-[10px] font-semibold bg-ink text-white px-2 py-0.5 rounded-full shadow-sm">Out of Stock</span>` : ''}
           </button>
 
           <div class="p-3.5 flex flex-col flex-1 justify-between gap-3">
@@ -1530,9 +1574,14 @@
                 type="button"
                 data-action="add-to-cart"
                 data-id="${product.id}"
-                class="flex-1 py-2 px-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition"
+                ${product.stock === 0 ? 'disabled' : ''}
+                class="flex-1 py-2 px-2 rounded-lg font-semibold transition whitespace-nowrap ${
+                  product.stock === 0
+                    ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed text-[11px]'
+                    : 'bg-brand hover:bg-brand-hover text-white text-xs'
+                }"
               >
-                Add
+                ${product.stock === 0 ? 'Out of Stock' : 'Add'}
               </button>
             </div>
           </div>
@@ -1592,7 +1641,28 @@
       modalImg.alt = product.name;
       modalImg.style.filter = product.imgFilter || '';
       document.getElementById('modalProductBadge').textContent = product.variant;
-      document.getElementById('modalProductCategory').textContent = `${product.category} · In Stock`;
+      document.getElementById('modalProductCategory').textContent = product.category;
+      const stockBadge = document.getElementById('modalStockBadge');
+      const modalAddBtn = document.getElementById('modalAddToCartBtn');
+      if (product.stock === 0) {
+        stockBadge.textContent = 'Out of Stock';
+        stockBadge.className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-red-50 text-accent border-red-200';
+        modalAddBtn.disabled = true;
+        modalAddBtn.textContent = 'Out of Stock';
+        modalAddBtn.className = 'w-full py-3 px-4 rounded-xl bg-neutral-200 text-neutral-500 text-sm font-semibold cursor-not-allowed flex items-center justify-center gap-2';
+      } else if (product.stock <= 3) {
+        stockBadge.textContent = `Low Stock · ${product.stock} left`;
+        stockBadge.className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-brand-soft text-brand border-orange-200';
+        modalAddBtn.disabled = false;
+        modalAddBtn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Add to Cart`;
+        modalAddBtn.className = 'w-full py-3 px-4 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2';
+      } else {
+        stockBadge.textContent = `In Stock · ${product.stock} available`;
+        stockBadge.className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-emerald-50 text-emerald-700 border-emerald-200';
+        modalAddBtn.disabled = false;
+        modalAddBtn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Add to Cart`;
+        modalAddBtn.className = 'w-full py-3 px-4 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2';
+      }
       document.getElementById('modalProductName').textContent = product.name;
       document.getElementById('modalProductPrice').textContent = formatPrice(product.price);
       document.getElementById('modalProductDescription').textContent = product.description;
@@ -1620,7 +1690,16 @@
     function addToCart(productId) {
       const product = getProductById(productId);
       if (!product) return;
-      state.cart[productId] = (state.cart[productId] || 0) + 1;
+      if (product.stock === 0) {
+        showToast(`${product.name} is currently out of stock`);
+        return;
+      }
+      const currentQty = state.cart[productId] || 0;
+      if (currentQty >= product.stock) {
+        showToast(`Only ${product.stock} left in stock for ${product.name}`);
+        return;
+      }
+      state.cart[productId] = currentQty + 1;
       persistCart();
       renderCart();
       showToast(`${product.name} added to cart`);
@@ -1628,8 +1707,13 @@
 
     function updateQuantity(productId, delta) {
       if (!(productId in state.cart)) return;
+      const product = getProductById(productId);
       const nextQty = state.cart[productId] + delta;
       if (nextQty < 1) return;
+      if (product && nextQty > product.stock) {
+        showToast(`Only ${product.stock} left in stock for ${product.name}`);
+        return;
+      }
       state.cart[productId] = nextQty;
       persistCart();
       renderCart();
@@ -2053,10 +2137,12 @@
       state.searchQuery = '';
       state.activeCategory = 'All';
       state.priceRange = 'all';
+      state.stockFilter = 'all';
       state.sortBy = 'featured';
       state.currentPage = 1;
       document.getElementById('searchInput').value = '';
       document.getElementById('priceFilter').value = 'all';
+      document.getElementById('stockFilter').value = 'all';
       document.getElementById('sortSelect').value = 'featured';
       renderProducts();
     }
@@ -2109,7 +2195,7 @@
 
     document.getElementById('productGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
       const { action, id } = btn.dataset;
       if (action === 'view-details') openProductModal(id);
       if (action === 'add-to-cart') addToCart(id);
@@ -2184,6 +2270,12 @@
       renderProducts();
     });
 
+    document.getElementById('stockFilter').addEventListener('change', (e) => {
+      state.stockFilter = e.target.value;
+      state.currentPage = 1;
+      renderProducts();
+    });
+
     document.getElementById('sortSelect').addEventListener('change', (e) => {
       state.sortBy = e.target.value;
       state.currentPage = 1;
@@ -2223,6 +2315,7 @@
       const mobileAuthBtn = document.getElementById('mobileNavAuthBtn');
       if (!state.currentUser) {
         loginBtn.classList.add('hidden', 'sm:inline-flex');
+        userMenu.classList.remove('inline-flex');
         userMenu.classList.add('hidden');
         if (mobileAuthBtn) mobileAuthBtn.textContent = 'Sign In / Register';
         return;
@@ -2231,6 +2324,7 @@
       loginBtn.classList.remove('sm:inline-flex');
       loginBtn.classList.add('hidden');
       userMenu.classList.remove('hidden');
+      userMenu.classList.add('inline-flex');
 
       const fullName = state.currentUser.name || 'Customer';
       const firstName = fullName.trim().split(/\s+/)[0];
