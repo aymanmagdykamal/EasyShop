@@ -85,8 +85,14 @@
       </button>
 
       <nav class="flex items-center gap-1.5 sm:gap-3" aria-label="Primary navigation">
-        <button id="navShopBtn" type="button" class="hidden sm:inline-flex text-sm font-medium text-white/85 hover:text-brand px-3 py-1.5 rounded-lg transition">
-          Products
+        <button id="navShopBtn" type="button" class="hidden sm:inline-flex text-sm font-medium text-white/85 hover:text-brand px-3 py-1.5 rounded-lg transition items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Products</span>
         </button>
         <button id="navTrackBtn" type="button" class="hidden sm:inline-flex text-sm font-medium text-white/85 hover:text-brand px-3 py-1.5 rounded-lg transition items-center gap-1.5">
           <svg class="w-3.5 h-3.5 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,14 +104,14 @@
           <span>Track Order</span>
         </button>
         <div class="flex items-center gap-2 shrink-0 flex-nowrap">
-          <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 bg-white text-ink hover:bg-brand-soft border border-white/20 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium shadow-sm transition shrink-0 order-1">
-          <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium text-white/90 hover:text-brand px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/20 hover:border-brand transition shrink-0 order-1">
+          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
           <span>Cart</span>
-          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-semibold">0</span>
+          <span id="cartCountBadge" class="hidden items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-semibold">0</span>
         </button>
 
         <!-- Auth Controls (Logged Out / Logged In) — always right of Cart -->
@@ -1741,7 +1747,10 @@
       const count = getCartCount();
       const total = getCartTotal();
 
-      document.getElementById('cartCountBadge').textContent = String(count);
+      const badgeEl = document.getElementById('cartCountBadge');
+      badgeEl.textContent = String(count);
+      badgeEl.classList.toggle('hidden', count === 0);
+      badgeEl.classList.toggle('inline-flex', count > 0);
       document.getElementById('cartDrawerSubtitle').textContent =
         count === 1 ? '1 item' : `${count} items`;
       document.getElementById('cartTotalPrice').textContent = formatPrice(total);
