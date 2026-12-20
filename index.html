@@ -128,16 +128,18 @@
             <span id="navUserAvatar" class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">U</span>
             <span id="navUserFirstName" class="hidden sm:inline max-w-[90px] truncate">User</span>
           </button>
-          <div id="navUserDropdown" class="hidden absolute right-0 mt-2 w-60 bg-white border border-border rounded-xl shadow-xl py-2 z-50 fade-in">
-            <div class="px-4 py-2.5 border-b border-border">
-              <p id="dropdownUserName" class="text-sm font-semibold text-ink truncate"></p>
-              <p id="dropdownUserEmail" class="text-xs text-muted truncate"></p>
-              <span id="dropdownUserProvider" class="inline-block mt-1.5 text-[10px] font-semibold uppercase tracking-wide text-brand bg-brand-soft border border-orange-200 px-2 py-0.5 rounded-full"></span>
+          <div id="navUserDropdown" class="hidden absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white border border-border rounded-xl shadow-xl py-2 z-50 fade-in">
+            <div class="px-4 py-3 border-b border-border">
+              <div class="flex items-center gap-2.5">
+                <span id="dropdownUserAvatar" class="w-9 h-9 rounded-full bg-brand text-white text-sm font-bold flex items-center justify-center shrink-0 shadow-sm">U</span>
+                <div class="min-w-0 flex-1">
+                  <p id="dropdownUserName" class="text-sm font-semibold text-ink truncate"></p>
+                  <p id="dropdownUserEmail" class="text-xs text-muted truncate"></p>
+                </div>
+              </div>
+              <span id="dropdownUserProvider" class="inline-block mt-2.5 text-[10px] font-semibold uppercase tracking-wide text-brand bg-brand-soft border border-orange-200 px-2 py-0.5 rounded-full"></span>
             </div>
-            <button id="dropdownTrackBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-ink hover:bg-neutral-50 transition">
-              Track Orders
-            </button>
-            <button id="logoutBtn" type="button" class="w-full text-left px-4 py-2 text-sm font-medium text-accent hover:bg-red-50 transition flex items-center gap-2">
+            <button id="logoutBtn" type="button" class="w-full text-left px-4 py-2.5 text-sm font-medium text-accent hover:bg-red-50 transition flex items-center gap-2">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                 <polyline points="16 17 21 12 16 7"></polyline>
@@ -2459,6 +2461,8 @@
       const firstName = fullName.trim().split(/\s+/)[0];
       const initial = firstName.charAt(0).toUpperCase() || 'U';
       document.getElementById('navUserAvatar').textContent = initial;
+      const ddAvatar = document.getElementById('dropdownUserAvatar');
+      if (ddAvatar) ddAvatar.textContent = initial;
       document.getElementById('navUserFirstName').textContent = firstName;
       document.getElementById('dropdownUserName').textContent = fullName;
       document.getElementById('dropdownUserEmail').textContent = state.currentUser.email;
@@ -2582,10 +2586,6 @@
       const isHidden = dd.classList.contains('hidden');
       dd.classList.toggle('hidden', !isHidden);
       e.currentTarget.setAttribute('aria-expanded', String(isHidden));
-    });
-    document.getElementById('dropdownTrackBtn').addEventListener('click', () => {
-      document.getElementById('navUserDropdown').classList.add('hidden');
-      setView('track');
     });
     document.getElementById('logoutBtn').addEventListener('click', logoutUser);
 
