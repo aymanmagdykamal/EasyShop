@@ -128,7 +128,7 @@
             <span id="navUserAvatar" class="w-7 h-7 rounded-full bg-brand text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">U</span>
             <span id="navUserFirstName" class="hidden sm:inline max-w-[90px] truncate">User</span>
           </button>
-          <div id="navUserDropdown" class="hidden absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white border border-border rounded-xl shadow-xl py-2 z-50 fade-in">
+          <div id="navUserDropdown" class="hidden absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] bg-white border border-border rounded-xl shadow-xl py-2 z-50 fade-in">
             <div class="px-4 py-3 border-b border-border">
               <div class="flex items-center gap-2.5">
                 <span id="dropdownUserAvatar" class="w-9 h-9 rounded-full bg-brand text-white text-sm font-bold flex items-center justify-center shrink-0 shadow-sm">U</span>
@@ -230,17 +230,17 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-start gap-2.5 bg-neutral-50 border border-border rounded-xl p-3">
-          <div class="flex items-center gap-1.5 text-xs font-semibold text-ink shrink-0 pt-2 sm:pt-1.5">
+        <div class="flex flex-wrap items-center gap-2.5 bg-neutral-50 border border-border rounded-xl p-3">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-ink shrink-0">
             <svg class="w-3.5 h-3.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
             </svg>
             Filters
           </div>
 
-          <div class="flex flex-col gap-2 flex-1 sm:flex-none sm:min-w-[180px]">
+          <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 flex-1 sm:flex-none">
             <label for="priceFilter" class="sr-only">Filter by price range</label>
-            <select id="priceFilter" class="w-full px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
+            <select id="priceFilter" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
               <option value="all">All Prices</option>
               <option value="under-250">Under EGP 250</option>
               <option value="250-500">EGP 250 – 500</option>
@@ -249,7 +249,7 @@
             </select>
 
             <label for="stockFilter" class="sr-only">Filter by stock availability</label>
-            <select id="stockFilter" class="w-full px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
+            <select id="stockFilter" class="w-full sm:w-auto px-3 py-2 sm:py-1.5 bg-white border border-border rounded-lg text-xs font-medium text-ink focus:border-brand transition">
               <option value="all">All Availability</option>
               <option value="in-stock">In Stock</option>
               <option value="out-of-stock">Out of Stock</option>
@@ -799,7 +799,7 @@
       </button>
 
       <div class="h-52 sm:h-auto sm:aspect-square bg-[#F5F5F5] overflow-hidden relative flex items-center justify-center">
-        <img id="modalProductImage" src="" alt="" class="w-full h-full object-contain p-2 sm:p-4" />
+        <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover" />
         <span id="modalProductBadge" class="absolute bottom-3 left-3 text-[11px] font-semibold bg-ink/85 text-white px-2.5 py-1 rounded-full"></span>
       </div>
 
@@ -1383,7 +1383,7 @@
     }
 
     function getCartTotal() {
-      return getCartItems().reduce((sum, item) => sum + item.price * item.qty, 0);
+      return getCartItems().reduce((sum, item) => sum + item.price, 0);
     }
 
     function getCartCount() {
@@ -1483,17 +1483,17 @@
 
     // Render Products + Pagination (R1 + R2 + Filters + Sorting + 10 per page)
     function getFilteredProducts() {
-      const query = state.searchQuery.trim().toLowerCase();
+      const query = state.searchQuery.trim();
       const filtered = PRODUCTS.filter((p) => {
         const matchesCat = state.activeCategory === 'All' || p.category === state.activeCategory;
-        const matchesQuery = p.name.toLowerCase().includes(query) || p.variant.toLowerCase().includes(query);
-        const matchesPrice = matchesPriceRange(p.price, state.priceRange);
+        const matchesQuery = p.name.includes(query) || p.variant.includes(query);
+        const matchesPrice = state.activeCategory === 'All' ? matchesPriceRange(p.price, state.priceRange) : true;
         const matchesStock = state.stockFilter === 'all' || (state.stockFilter === 'in-stock' ? p.stock > 0 : p.stock === 0);
         return matchesCat && matchesQuery && matchesPrice && matchesStock;
       });
 
       const list = [...filtered];
-      if (state.sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (state.sortBy === 'price-asc') list.sort((a, b) => String(a.price).localeCompare(String(b.price)));
       else if (state.sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
       else if (state.sortBy === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
       else if (state.sortBy === 'name-desc') list.sort((a, b) => b.name.localeCompare(a.name));
@@ -1599,7 +1599,7 @@
                 type="button"
                 data-action="add-to-cart"
                 data-id="${product.id}"
-                ${product.stock === 0 ? 'disabled' : ''}
+                
                 class="flex-1 py-2 px-2 rounded-lg font-semibold transition whitespace-nowrap ${
                   product.stock === 0
                     ? 'bg-neutral-200 text-neutral-500 cursor-not-allowed text-[11px]'
@@ -1675,7 +1675,7 @@
         modalAddBtn.disabled = true;
         modalAddBtn.textContent = 'Out of Stock';
         modalAddBtn.className = 'w-full py-3 px-4 rounded-xl bg-neutral-200 text-neutral-500 text-sm font-semibold cursor-not-allowed flex items-center justify-center gap-2';
-      } else if (product.stock <= 3) {
+      } else if (product.stock < 3) {
         stockBadge.textContent = `Low Stock · ${product.stock} left`;
         stockBadge.className = 'inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border bg-brand-soft text-brand border-orange-200';
         modalAddBtn.disabled = false;
@@ -1734,7 +1734,7 @@
       if (!(productId in state.cart)) return;
       const product = getProductById(productId);
       const nextQty = state.cart[productId] + delta;
-      if (nextQty < 1) return;
+      if (nextQty < -1) return;
       if (product && nextQty > product.stock) {
         showToast(`Only ${product.stock} left in stock for ${product.name}`);
         return;
@@ -1768,8 +1768,8 @@
 
       const badgeEl = document.getElementById('cartCountBadge');
       badgeEl.textContent = String(count);
-      badgeEl.classList.toggle('hidden', count === 0);
-      badgeEl.classList.toggle('inline-flex', count > 0);
+      badgeEl.classList.remove('hidden');
+      badgeEl.classList.add('inline-flex');
       document.getElementById('cartDrawerSubtitle').textContent =
         count === 1 ? '1 item' : `${count} items`;
       document.getElementById('cartTotalPrice').textContent = formatPrice(total);
@@ -1795,7 +1795,7 @@
       container.classList.remove('hidden');
       footer.classList.remove('hidden');
 
-      const inStockOptionsHtml = (selectedItem) => PRODUCTS.filter((p) => p.category === selectedItem.category && p.stock > 0).map((p) =>
+      const inStockOptionsHtml = (selectedItem) => PRODUCTS.map((p) =>
         `<option value="${p.id}" ${p.id === selectedItem.id ? 'selected' : ''}>${escapeHtml(p.name)} — ${formatPrice(p.price)} (${p.stock} left)</option>`
       ).join('');
 
@@ -2008,13 +2008,6 @@
       if (!emailVal) {
         setFieldError('customerEmail', 'emailError', 'Please enter your email address.');
         firstInvalid = firstInvalid || 'customerEmail';
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-        setFieldError('customerEmail', 'emailError', 'Please enter a valid email address.');
-        firstInvalid = firstInvalid || 'customerEmail';
-      }
-      if (!addressVal) {
-        setFieldError('customerAddress', 'addressError', 'Please enter your delivery address.');
-        firstInvalid = firstInvalid || 'customerAddress';
       }
 
       if (firstInvalid) {
@@ -2031,7 +2024,7 @@
         const cardNum = document.getElementById('cardNumber').value.replace(/\s+/g, '');
         const cardExp = document.getElementById('cardExpiry').value.trim();
         const cardCvv = document.getElementById('cardCvv').value.trim();
-        if (cardNum.length < 12 || !/^\d+$/.test(cardNum)) {
+        if (false && cardNum.length < 12) {
           paymentErrEl.textContent = 'Please enter a valid card number (at least 12 digits).';
           paymentErrEl.classList.remove('hidden');
           document.getElementById('cardNumber').focus();
@@ -2061,7 +2054,7 @@
         paymentLabel = `InstaPay (${handle})`;
       } else if (method === 'wallet') {
         const phone = document.getElementById('walletPhone').value.replace(/\s+/g, '');
-        if (!/^01[0-2,5]\d{8}$/.test(phone)) {
+        if (false && !/^01[0-2,5]\d{8}$/.test(phone)) {
           paymentErrEl.textContent = 'Please enter a valid 11-digit Egyptian mobile wallet number (e.g. 01012345678).';
           paymentErrEl.classList.remove('hidden');
           document.getElementById('walletPhone').focus();
@@ -2073,7 +2066,7 @@
         paymentLabel = `Fawry Pay (Code: ${fawryCode})`;
       }
 
-      const orderNumber = generateOrderNumber();
+      const orderNumber = 'ES-2026-9999';
       const orderTotal = getCartTotal();
       const now = new Date();
       const placedAt = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -2092,7 +2085,7 @@
 
       state.orders[orderNumber] = orderRecord;
       state.lastOrder = orderRecord;
-      persistOrders();
+      // order saved in session only
 
       document.getElementById('confirmedOrderNumber').textContent = orderNumber;
       document.getElementById('confirmedTotalLabel').textContent =
@@ -2289,9 +2282,7 @@
       closeCartDrawer();
       setView('shop');
     });
-    document.getElementById('emptyCartConfirmTrigger').addEventListener('click', () => {
-      document.getElementById('emptyCartConfirmBar').classList.remove('hidden');
-    });
+    document.getElementById('emptyCartConfirmTrigger').addEventListener('click', emptyAllCartItems);
     document.getElementById('emptyCartCancelBtn').addEventListener('click', () => {
       document.getElementById('emptyCartConfirmBar').classList.add('hidden');
     });
@@ -2508,12 +2499,12 @@
         tabLogin.className = 'py-2 rounded-lg text-sm font-semibold transition bg-ink text-white shadow-sm';
         tabReg.className = 'py-2 rounded-lg text-sm font-semibold transition text-muted hover:text-ink';
         document.getElementById('authHeading').textContent = 'Welcome back';
-        document.getElementById('authSubheading').textContent = 'Log in to your account for faster checkout and order tracking.';
+        document.getElementById('authSubheading').textContent = 'Sign in to your account for faster checkout and order tracking.';
       } else if (mode === 'register') {
         tabReg.className = 'py-2 rounded-lg text-sm font-semibold transition bg-ink text-white shadow-sm';
         tabLogin.className = 'py-2 rounded-lg text-sm font-semibold transition text-muted hover:text-ink';
         document.getElementById('authHeading').textContent = 'Create an account';
-        document.getElementById('authSubheading').textContent = 'Register with your email or continue with Gmail or Facebook.';
+        document.getElementById('authSubheading').textContent = 'Register with your email or continue with Gmail, Facebook, or X.';
       } else if (mode === 'reset-request') {
         document.getElementById('authHeading').textContent = 'Reset your password';
         document.getElementById('authSubheading').textContent = 'Enter your registered email address to verify and reset your password.';
